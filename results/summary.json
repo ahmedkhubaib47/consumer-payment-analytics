@@ -1,0 +1,21 @@
+{
+  "data_provenance": "synthetic (documented generator, seed 42)",
+  "customers": 800,
+  "products": 60,
+  "transactions": 25172,
+  "returns": 758,
+  "gross_sales_pkr": 11653686.35,
+  "net_sales_pkr": 11395863.94,
+  "average_basket_pkr": 477.3362148767101,
+  "reconciliation": {
+    "ledger_entries": 24414,
+    "matched": 23808,
+    "match_rate": 0.9751781764561317,
+    "missing_in_settlement": 367,
+    "amount_mismatch": 239,
+    "duplicate_settlement": 122,
+    "unmatched_settlement": 0,
+    "matched_value_pkr": 11343360.370000001,
+    "mismatch_abs_difference_pkr": 6688.799999999999
+  }
+}
