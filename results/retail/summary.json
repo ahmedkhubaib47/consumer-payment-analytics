@@ -1,0 +1,99 @@
+{
+  "dataset": "UCI Online Retail II (dataset 502)",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "download_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "cleaning_audit": {
+    "raw_rows": 1067371,
+    "exact_duplicate_rows_retained": 34335,
+    "missing_customer_id_rows": 243007,
+    "missing_description_rows": 4382,
+    "unparseable_date_rows": 0,
+    "line_type_counts": {
+      "sale": 1037004,
+      "cancellation": 18285,
+      "stock_adjustment": 3457,
+      "zero_price": 2695,
+      "non_merchandise": 5930
+    },
+    "cancellation_invoice_rows": 19494,
+    "negative_quantity_rows": 22950,
+    "non_positive_price_rows": 6207,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "archive_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+  },
+  "headline": {
+    "period_start": "2009-12-01 07:45:00",
+    "period_end": "2011-12-09 12:50:00",
+    "sale_lines": 1037004,
+    "gross_merchandise_sales_gbp": 20110181.0,
+    "cancellation_value_gbp": -726519.39,
+    "net_merchandise_revenue_gbp": 19383661.61,
+    "invoices": 39516,
+    "identified_customers": 5852,
+    "countries": 43,
+    "unidentified_revenue_share": 0.133053,
+    "unidentified_line_share": 0.226007
+  },
+  "basket": {
+    "invoices": 39516,
+    "mean_basket_gbp": 508.912365,
+    "median_basket_gbp": 303.215,
+    "p90_basket_gbp": 925.235,
+    "p99_basket_gbp": 4174.1555,
+    "max_basket_gbp": 168469.6,
+    "median_lines_per_basket": 16.0,
+    "median_units_per_basket": 152.0,
+    "single_line_basket_share": 0.078601,
+    "identified_invoice_share": 0.926055
+  },
+  "cancellations": {
+    "cancellation_lines": 18285,
+    "cancellation_invoices": 7405,
+    "cancellation_value_gbp": -726519.39,
+    "cancellation_rate_of_gross": 0.036127,
+    "non_merchandise_lines": 5930,
+    "non_merchandise_value_gbp": -96411.06
+  },
+  "product_concentration": {
+    "distinct_products_sold": 4894,
+    "top_10_product_share": 0.08017,
+    "top_100_product_share": 0.29432,
+    "products_for_80pct_revenue": 1036
+  },
+  "customer_concentration": {
+    "identified_customers": 5852,
+    "repeat_customer_share": 0.723513,
+    "one_time_customers": 1618,
+    "top_1pct_revenue_share": 0.31895,
+    "top_10pct_revenue_share": 0.638627,
+    "top_20pct_revenue_share": 0.771639,
+    "monetary_gini": 0.740929,
+    "median_frequency": 3.0,
+    "median_monetary_gbp": 880.375,
+    "median_recency_days": 95.0
+  },
+  "retention": {
+    "mean_retention_month_1": 0.203801,
+    "mean_retention_month_3": 0.207352,
+    "mean_retention_month_6": 0.168223,
+    "mean_retention_month_12": 0.166515,
+    "cohorts": 25,
+    "first_cohort": "2009-12",
+    "first_cohort_month_1_retention": 0.350158
+  },
+  "rfm_reference_date": "2011-12-10",
+  "sql_verification": {
+    "gross_sales_pandas_gbp": 20110181.0,
+    "gross_sales_sql_monthly_gbp": 20110181.0,
+    "gross_sales_sql_country_gbp": 20110181.0,
+    "gross_sales_abs_diff_gbp": 0.0,
+    "invoices_pandas": 39516,
+    "invoices_sql": 39516,
+    "top_product_pandas": "22423",
+    "top_product_sql": "22423",
+    "all_match": true
+  },
+  "payment_fields_note": "The public dataset contains no payment-method, refund-channel or settlement fields; payment-method mix and reconciliation are demonstrated only on the labelled synthetic ledger."
+}

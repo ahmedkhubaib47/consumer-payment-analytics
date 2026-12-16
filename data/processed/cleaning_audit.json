@@ -1,0 +1,21 @@
+{
+  "raw_rows": 1067371,
+  "exact_duplicate_rows_retained": 34335,
+  "missing_customer_id_rows": 243007,
+  "missing_description_rows": 4382,
+  "unparseable_date_rows": 0,
+  "line_type_counts": {
+    "sale": 1037004,
+    "cancellation": 18285,
+    "stock_adjustment": 3457,
+    "zero_price": 2695,
+    "non_merchandise": 5930
+  },
+  "cancellation_invoice_rows": 19494,
+  "negative_quantity_rows": 22950,
+  "non_positive_price_rows": 6207,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "archive_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+}

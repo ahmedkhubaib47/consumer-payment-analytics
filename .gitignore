@@ -1,5 +1,6 @@
 .env
 data/raw/
-*.csv
-!data/sample/*.csv
+data/processed/
+*.db
+__pycache__/
 .DS_Store

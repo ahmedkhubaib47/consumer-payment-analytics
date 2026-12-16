@@ -1,53 +1,98 @@
 # Consumer and Payment Analytics
 
-Consumer transaction and payment analytics reflecting business operations experience at Shakir Traders, implemented with synthetic transaction records.
+Consumer transaction analytics on a real public retail dataset (UCI Online
+Retail II: 1.07M transaction lines, Dec 2009 - Dec 2011), plus a clearly
+labelled synthetic demonstration of payment-method mix and payment
+reconciliation, which the public data cannot support because it contains no
+payment or settlement fields.
 
-> **Disclosure:** Original commercial data is not published. This repository uses synthetic records with a realistic structure. No private financial information and no proprietary information related to business partners is included.
+> **Disclosure:** This is an independent demonstration. The retail results
+> come from the public UCI dataset cited below. The payment/reconciliation
+> results come from a documented synthetic generator. No private financial
+> information and no proprietary information related to any business or
+> partner is included.
 
-## Scope
+## Results: public retail data (UCI Online Retail II)
 
-- Consumer transaction analytics
-- Sales trend analysis
-- Payment-method analysis
-- Customer segmentation
-- Business dashboards
-- Data aggregation
-- Payment reconciliation
-- SQL query library
+Source: <https://archive.ics.uci.edu/dataset/502/online+retail+ii>
+(download: <https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip>).
+All values GBP; merchandise sales exclude postage, fees, adjustments and
+gift vouchers. Full tables in [`results/retail/`](results/retail/),
+methodology in [`docs/methodology.md`](docs/methodology.md).
 
-## Implementation
+- **Revenue:** gross merchandise sales **GBP 20,110,181** from 39,516
+  invoices (1,037,004 sale lines); cancellations GBP -726,519 (3.6% of
+  gross); **net merchandise revenue GBP 19,383,662**. Revenue is strongly
+  seasonal, peaking each November (GBP 1.44M in Nov 2010, GBP 1.46M in
+  Nov 2011). December 2011 is a partial month (data ends 9 Dec).
+- **Customers:** 5,852 identified customers across 43 countries; 13.3% of
+  gross revenue has no customer ID and is excluded from customer-level
+  analysis. 72.4% of identified customers ordered at least twice
+  (median 3 orders, median spend GBP 880); the top 10% of customers account
+  for 63.9% of identified-customer revenue (monetary Gini 0.74).
+- **Basket:** mean GBP 509, median GBP 303, 90th percentile GBP 925;
+  median 16 lines and 152 units per invoice (largely wholesale orders);
+  only 7.9% of baskets are single-line.
+- **Products:** 4,894 distinct products sold; top 10 products are 8.0% of
+  gross revenue and 1,036 products are needed for 80% of revenue. Top
+  product: 22423 REGENCY CAKESTAND 3 TIER (GBP 344,563, 1.71%), then
+  85123A WHITE HANGING HEART T-LIGHT HOLDER (GBP 262,931, 1.31%).
+- **Countries:** United Kingdom 85.7% of gross revenue (GBP 17,233,901,
+  average basket GBP 476); then EIRE 3.1%, Netherlands 2.7% (average basket
+  GBP 2,546), Germany 1.9%, France 1.6%.
 
-A documented synthetic-data generator (customers, products, transactions,
-ledger and settlement records; seed 42) feeds a SQLite database. Analysis
-is done through a versioned SQL query library (`sql/01`–`06`: monthly
-sales trend, payment-method mix, top customers, top products, signup
-cohorts, returns analysis), RFM customer segmentation, and a payment
-reconciliation engine that classifies ledger entries as matched, missing
-in settlement, amount mismatch, duplicate settlement, or unmatched
-settlement. A dashboard-style summary report and figures are generated in
-`results/`.
+### RFM segmentation (identified customers, reference date 2011-12-10)
 
-```
-src/consumer_analytics/   generator, database, queries, segmentation,
-                          reconciliation, reporting
-sql/                      versioned SQL query library
-scripts/run_analytics.py  end-to-end pipeline
-tests/                    unit tests (10 tests)
-results/                  summary report, summary.json, figures
-```
+| Segment | Customers | Revenue GBP | Revenue share | Mean orders |
+|---|---:|---:|---:|---:|
+| champions | 1,283 | 11,864,222 | 68.1% | 17.0 |
+| loyal | 980 | 2,910,196 | 16.7% | 7.9 |
+| regular | 1,132 | 1,028,995 | 5.9% | 2.6 |
+| hibernating | 1,511 | 633,349 | 3.6% | 1.2 |
+| at_risk | 498 | 579,345 | 3.3% | 3.1 |
+| new_or_promising | 448 | 418,359 | 2.4% | 1.5 |
 
-## How to Run
+Segment rules (quintile scores): champions R>=4,F>=4,M>=4; loyal F>=4,M>=3;
+new_or_promising R>=4,F<=2; at_risk R<=2,F>=3; hibernating R<=2,F<=2;
+otherwise regular.
 
-```bash
-pip install -r requirements.txt
-python scripts/run_analytics.py
-python -m unittest discover -s tests
-```
+### Cohort retention
 
-## Results (Synthetic Data)
+Monthly first-purchase cohorts (25 cohorts). Excluding the left-censored
+Dec 2009 cohort (951 customers already active when recording began; 35.0%
+active the next month), mean retention is **20.4%** one month after first
+purchase, 20.7% at month 3, **16.8%** at month 6 and **16.7%** at month 12 -
+a long-lived wholesale tail rather than steady decay. Full matrix in
+`results/retail/cohort_retention.csv` and the heatmap figure.
 
-From an actual run of the pipeline on the synthetic dataset (800 customers,
-60 products, 25,172 transactions, 2024–2025). These figures describe the
+![Monthly revenue](results/retail/figures/monthly_revenue.svg)
+![Cohort retention heatmap](results/retail/figures/cohort_retention_heatmap.svg)
+![RFM segment revenue share](results/retail/figures/rfm_segment_revenue_share.svg)
+![Basket distribution](results/retail/figures/basket_distribution.svg)
+
+### SQL library (executed on the full data, cross-checked vs pandas)
+
+Ten versioned queries in [`sql/retail/`](sql/retail/) run against a SQLite
+database loaded with all 1,067,371 cleaned lines: monthly revenue, top
+products, country revenue, basket summary, top customers, cancellations by
+month, repeat-customer bands, cohort activity, RFM quintiles (`NTILE`),
+non-merchandise charges. Outputs are saved in `results/retail/sql/`, and
+headline SQL totals are verified against independent pandas computations in
+the pipeline (gross sales difference GBP 0.00; invoice count and top product
+identical).
+
+### What the public data cannot show
+
+There are no payment-method, card/wallet, refund-channel or settlement
+fields in Online Retail II, so no payment-method mix is reported for it and
+none is imputed. Payment-adjacent quantities that are reported: basket
+(invoice) values, cancellation values/rates, and non-merchandise charges
+(postage, Amazon/bank fees, adjustments; net GBP -96,411 over 5,930 lines).
+
+## Results: synthetic payment demonstration (labelled synthetic)
+
+From an actual run on the synthetic dataset (800 customers, 60 products,
+25,172 transactions, 2024-2025, seed 42). These figures describe the
 synthetic data only.
 
 - Gross sales PKR 11,653,686; net of 758 returns PKR 11,395,864;
@@ -63,19 +108,54 @@ synthetic data only.
   settlement rows, 0 unmatched settlement rows.
 
 Full output: `results/summary_report.md` and `results/summary.json`.
-All 10 unit tests pass.
 
-## Status
+## Repository layout
 
-Implemented and tested on labeled synthetic data. Authorized analytics work
-will be recovered where permitted and can replace the synthetic generator
-without changing the SQL, segmentation, or reconciliation layers.
+```
+src/consumer_analytics/
+  retail_data.py         download, load, clean + audit (UCI Online Retail II)
+  customer_analytics.py  RFM segmentation, concentration, cohort retention
+  product_analytics.py   monthly/product/country/basket/cancellation analysis
+  retail_sql.py          SQLite build, SQL library runner, pandas cross-check
+  retail_reporting.py    SVG figures
+  generator.py, database.py, queries.py, segmentation.py,
+  reconciliation.py, reporting.py   synthetic payment demonstration
+sql/retail/              10 SQL queries on the public data
+sql/                     6 SQL queries on the synthetic data
+scripts/
+  download_data.py         fetch the UCI archive into data/raw/ (gitignored)
+  run_retail_analytics.py  public-data pipeline -> results/retail/
+  run_sql_library.py       execute sql/retail/ -> results/retail/sql/
+  run_analytics.py         synthetic pipeline -> results/
+tests/                     32 unit tests (offline fixtures)
+results/retail/            public-data tables, figures, summary.json, report.md
+docs/methodology.md        cleaning rules, definitions, limitations
+```
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+python scripts/download_data.py            # ~44 MB archive into data/raw/
+python scripts/run_retail_analytics.py     # first run parses the workbook
+                                           # and caches cleaned lines in
+                                           # data/processed/ (gitignored)
+python scripts/run_analytics.py            # synthetic demonstration
+python -m unittest discover -s tests       # 32 tests
+```
 
 ## Limitations
 
-- Synthetic data demonstrates method, not the actual business; no commercial conclusions should be drawn from it.
-- Generator parameters (payment mix, seasonality, return rate) are
+- One UK retailer, 2009-2011, largely wholesale: do not generalise levels
+  or segment shares to modern consumer retail.
+- Customer-level results exclude 13.3% of revenue with no customer ID.
+- RFM quintiles are relative to this customer base; frequency ties make
+  low-frequency score boundaries somewhat arbitrary.
+- Retention means "active in month k", not survival; the Dec 2009 cohort is
+  left-censored and excluded from headline averages.
+- December 2011 is partial; January 2011 has an unusually high cancellation
+  rate (13.6%) from large cancellation invoices.
+- No cost/margin, tax or payment fields: revenue here is not profit, and
+  payment behaviour cannot be studied in the public data.
+- Synthetic results demonstrate method only; generator parameters are
   illustrative, not calibrated to any real operation.
-- Reconciliation matching is by transaction reference and amount tolerance;
-  real channel files may require fuzzy matching on date/amount where
-  references are absent.
