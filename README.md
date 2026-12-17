@@ -1,5 +1,73 @@
 # Consumer and Payment Analytics
 
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
+
+This repository analyzes 1,067,371 real transaction lines from the
+public UCI Online Retail II dataset (a UK online retailer, December
+2009–December 2011) and, separately, demonstrates payment-method mix
+and ledger-to-settlement reconciliation on clearly labeled synthetic
+data, because the public data contain no payment or settlement
+fields. On the public data, net merchandise revenue was GBP
+19,383,662 after GBP 726,519 of cancellations; 5,852 identified
+customers were observed across 43 countries, the top 10% of
+identified customers accounted for 63.9% of identified-customer
+revenue, and mean cohort retention was 20.4% one month after first
+purchase. Ten SQL queries are executed on the full cleaned data and
+cross-checked against independent pandas computations (gross-sales
+difference GBP 0.00).
+
+## Research question and contribution
+
+**Question.** How concentrated are revenue, repeat purchasing, and
+retention in a real line-level retail transaction record, and which
+payment-analytics questions can that record not answer?
+
+**Contribution.** An audited cleaning and classification of every
+line (sale, cancellation, adjustment, zero-price, non-merchandise),
+RFM segmentation and cohort-retention analysis with explicit
+treatment of missing customer IDs and left-censoring, a versioned SQL
+library verified against pandas, and a separate synthetic
+reconciliation demonstration that is never mixed with the public-data
+results.
+
+## Data
+
+- **Public track (real):** UCI Machine Learning Repository, *Online
+  Retail II* (dataset 502), 1,067,371 transaction lines,
+  2009-12-01 to 2011-12-09. Source:
+  https://archive.ics.uci.edu/dataset/502/online+retail+ii ;
+  download:
+  https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+  (fetched by `scripts/download_data.py` into git-ignored
+  `data/raw/`; the raw archive is not redistributed here).
+- **License and access:** Creative Commons Attribution 4.0
+  International (CC BY 4.0), freely downloadable with attribution.
+  Citation: Chen, D. (2012). *Online Retail II* [Dataset]. UCI
+  Machine Learning Repository. https://doi.org/10.24432/C5CG6D
+- **Synthetic track (labeled synthetic):** a documented in-repository
+  generator (800 customers, 60 products, seed 42) producing payment
+  methods, a ledger, and a settlement file with injected
+  discrepancies. It demonstrates method only and is not calibrated
+  to any real business.
+- Cleaning rules, line-type counts, and definitions are in
+  [`docs/methodology.md`](docs/methodology.md).
+
+## Methods
+
+Merchandise revenue excludes postage, fees, adjustments, and gift
+vouchers; cancellations are reported in aggregate by cancellation
+month. RFM scores are within-base quintiles at reference date
+2011-12-10 with stated segment rules; cohort retention is the share
+of a first-purchase cohort active in a later month, with the
+left-censored December 2009 cohort excluded from headline averages.
+Customer-level analysis covers identified customers only (13.3% of
+gross revenue has no customer ID). The SQL library runs on the full
+cleaned table in SQLite and must agree with pandas headline totals
+or the pipeline fails. Full definitions are in
+[`docs/methodology.md`](docs/methodology.md).
+
 Consumer transaction analytics on a real public retail dataset (UCI Online
 Retail II: 1.07M transaction lines, Dec 2009 - Dec 2011), plus a clearly
 labeled synthetic demonstration of payment-method mix and payment
@@ -132,7 +200,15 @@ results/retail/            public-data tables, figures, summary.json, report.md
 docs/methodology.md        cleaning rules, definitions, limitations
 ```
 
-## How to run
+## Reproducibility
+
+Environment: Python with [`requirements.txt`](requirements.txt)
+(NumPy, pandas, Matplotlib, openpyxl, python-calamine). The public
+track is deterministic given the UCI archive; the synthetic track
+uses seed 42. The first public run caches cleaned lines in
+git-ignored `data/processed/` (`--rebuild-cache` regenerates the
+cache from the raw archive).
+
 
 ```bash
 pip install -r requirements.txt
@@ -159,6 +235,31 @@ python -m unittest discover -s tests       # 32 tests
   payment behavior cannot be studied in the public data.
 - Synthetic results demonstrate method only; generator parameters are
   illustrative, not calibrated to any real operation.
+
+## References
+
+- Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine
+  Learning Repository. https://doi.org/10.24432/C5CG6D (CC BY 4.0).
+- UCI Machine Learning Repository. *Online Retail II* (dataset 502).
+  https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+## Citation
+
+If you use this work, please cite it using the metadata in
+[`CITATION.cff`](CITATION.cff):
+
+> Khubaib, A. (2026). *Consumer and Payment Analytics* (Version 0.1.0) [Software].
+> https://github.com/ahmedkhubaib47/consumer-payment-analytics
+
+```bibtex
+@software{khubaib_2026_consumer_payment_analytics,
+  author  = {Khubaib, Ahmed},
+  title   = {Consumer and Payment Analytics},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/ahmedkhubaib47/consumer-payment-analytics}
+}
+```
 
 ## Author
 

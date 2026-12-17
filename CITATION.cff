@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Consumer and Payment Analytics"
+abstract: "Audited retail transaction analytics on the public UCI Online Retail II dataset (revenue, RFM segmentation, cohort retention, verified SQL library), plus a clearly labeled synthetic payment-reconciliation demonstration."
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/consumer-payment-analytics"
+url: "https://github.com/ahmedkhubaib47/consumer-payment-analytics"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - consumer analytics
+  - payment analytics
+  - RFM segmentation
+  - cohort retention
+  - SQL
+  - reconciliation
