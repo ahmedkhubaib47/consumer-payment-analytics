@@ -2,7 +2,7 @@
 
 RFM segmentation and monthly cohort retention.  Frequency counts distinct
 invoices (not lines); monetary is gross merchandise sales value (cancellations
-are analysed separately, so monetary is not net of returns).  The reference
+are analyzed separately, so monetary is not net of returns).  The reference
 date for recency is the day after the last sale in the data.
 """
 

@@ -95,5 +95,5 @@
     "top_product_sql": "22423",
     "all_match": true
   },
-  "payment_fields_note": "The public dataset contains no payment-method, refund-channel or settlement fields; payment-method mix and reconciliation are demonstrated only on the labelled synthetic ledger."
+  "payment_fields_note": "The public dataset contains no payment-method, refund-channel or settlement fields; payment-method mix and reconciliation are demonstrated only on the labeled synthetic ledger."
 }

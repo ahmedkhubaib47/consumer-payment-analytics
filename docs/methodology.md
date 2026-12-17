@@ -5,7 +5,7 @@
 | Track | Data | What it supports |
 |---|---|---|
 | Public-data retail analytics | UCI Online Retail II (real transactions) | Revenue, RFM segmentation, cohort retention, product/country/basket analysis, SQL library |
-| Synthetic payment demonstration | Documented generator, seed 42 (labelled synthetic) | Payment-method mix, ledger-vs-settlement reconciliation |
+| Synthetic payment demonstration | Documented generator, seed 42 (labeled synthetic) | Payment-method mix, ledger-vs-settlement reconciliation |
 
 The public dataset has **no payment-method, refund-channel, card, wallet or
 settlement fields**. No payment-method results are reported for it, and none
@@ -60,7 +60,7 @@ Decisions:
 
 - **Gross merchandise sales**: sum of `quantity x price` over `sale` lines.
 - **Net merchandise revenue**: gross plus cancellation value (negative).
-  Monetary value in RFM is gross (cancellations analysed separately).
+  Monetary value in RFM is gross (cancellations analyzed separately).
 - **Basket**: one sales invoice; value, line count and unit count per invoice.
   This retailer is largely wholesale, hence median baskets of 16 lines /
   152 units.
@@ -101,7 +101,7 @@ is included anywhere in this repository.
 ## Limitations
 
 - One retailer, 2009-2011, mostly UK and largely wholesale: levels and
-  segment shares should not be generalised to modern consumer retail.
+  segment shares should not be generalized to modern consumer retail.
 - Customer-level analysis excludes the 13.3% of revenue without a customer
   ID; if unidentified buyers behave differently, RFM/cohort results are
   biased for the full customer base.

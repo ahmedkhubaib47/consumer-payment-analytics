@@ -2,7 +2,7 @@
 
 Consumer transaction analytics on a real public retail dataset (UCI Online
 Retail II: 1.07M transaction lines, Dec 2009 - Dec 2011), plus a clearly
-labelled synthetic demonstration of payment-method mix and payment
+labeled synthetic demonstration of payment-method mix and payment
 reconciliation, which the public data cannot support because it contains no
 payment or settlement fields.
 
@@ -89,7 +89,7 @@ none is imputed. Payment-adjacent quantities that are reported: basket
 (invoice) values, cancellation values/rates, and non-merchandise charges
 (postage, Amazon/bank fees, adjustments; net GBP -96,411 over 5,930 lines).
 
-## Results: synthetic payment demonstration (labelled synthetic)
+## Results: synthetic payment demonstration (labeled synthetic)
 
 From an actual run on the synthetic dataset (800 customers, 60 products,
 25,172 transactions, 2024-2025, seed 42). These figures describe the
@@ -146,7 +146,7 @@ python -m unittest discover -s tests       # 32 tests
 
 ## Limitations
 
-- One UK retailer, 2009-2011, largely wholesale: do not generalise levels
+- One UK retailer, 2009-2011, largely wholesale: do not generalize levels
   or segment shares to modern consumer retail.
 - Customer-level results exclude 13.3% of revenue with no customer ID.
 - RFM quintiles are relative to this customer base; frequency ties make
@@ -156,6 +156,10 @@ python -m unittest discover -s tests       # 32 tests
 - December 2011 is partial; January 2011 has an unusually high cancellation
   rate (13.6%) from large cancellation invoices.
 - No cost/margin, tax or payment fields: revenue here is not profit, and
-  payment behaviour cannot be studied in the public data.
+  payment behavior cannot be studied in the public data.
 - Synthetic results demonstrate method only; generator parameters are
   illustrative, not calibrated to any real operation.
+
+## Author
+
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS. LinkedIn: [linkedin.com/in/ahmed-khubaib47](https://www.linkedin.com/in/ahmed-khubaib47)

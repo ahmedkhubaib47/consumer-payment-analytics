@@ -5,7 +5,7 @@ settlement fields, so no payment-method analysis is attempted on it; the
 closest payment-adjacent quantities available are invoice (basket) values,
 cancellation values and non-merchandise charges (postage, fees), which are
 reported as such.  Payment-method mix and reconciliation are demonstrated
-only on the clearly labelled synthetic ledger.
+only on the clearly labeled synthetic ledger.
 """
 
 from __future__ import annotations

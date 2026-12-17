@@ -109,7 +109,7 @@ def main() -> None:
         "payment_fields_note": (
             "The public dataset contains no payment-method, refund-channel "
             "or settlement fields; payment-method mix and reconciliation "
-            "are demonstrated only on the labelled synthetic ledger."),
+            "are demonstrated only on the labeled synthetic ledger."),
     })
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n",
                                       encoding="utf-8")
